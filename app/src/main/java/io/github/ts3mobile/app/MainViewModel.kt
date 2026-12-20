@@ -40,7 +40,7 @@ import java.io.IOException
 data class ConnectionFormState(
     val host: String = "",
     val port: String = "9987",
-    val nickname: String = "TS3 Mobile",
+    val nickname: String = "TeamTalk",
     val password: String = "",
     val submitted: Boolean = false,
     val memoryError: Boolean = false,

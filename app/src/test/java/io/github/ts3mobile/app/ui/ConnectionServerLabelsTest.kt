@@ -16,7 +16,7 @@ class ConnectionServerLabelsTest {
 
     @Test fun labelUsesTheNormalizedEndpointButDoesNotApplyBookmarkDetails() {
         assertEquals("Studio", ready.labelFor(form))
-        assertEquals("TS3 Mobile", form.nickname)
+        assertEquals("TeamTalk", form.nickname)
         assertTrue(form.matchesEndpoint(server.host, server.port))
         assertFalse(form.matchesEndpoint(server.host, 9988))
         assertNull(ready.labelFor(form.copy(port = "9988")))

@@ -42,7 +42,10 @@ internal fun StylePicker(
     var open by rememberSaveable { mutableStateOf(false) }
     val title = stringResource(R.string.interface_style)
     OutlinedButton(onClick = { open = true }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
-        Text(title, Modifier.weight(1f))
+        Column(Modifier.weight(1f)) {
+            Text(title)
+            Text(stringResource(R.string.interface_style_hint), style = MaterialTheme.typography.bodySmall)
+        }
         Text(current.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
     }
     if (!open) return

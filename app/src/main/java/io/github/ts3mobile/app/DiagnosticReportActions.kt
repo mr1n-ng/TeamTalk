@@ -70,7 +70,7 @@ internal class DiagnosticReportActions(
                 }
                 activity.getSystemService(
                     ClipboardManager::class.java,
-                ).setPrimaryClip(ClipData.newPlainText("TS3 Mobile diagnostics", text))
+                ).setPrimaryClip(ClipData.newPlainText("TeamTalk diagnostics", text))
                 toast(R.string.diagnostics_copied)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error

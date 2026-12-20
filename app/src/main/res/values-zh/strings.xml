@@ -685,6 +685,7 @@
     <string name="appearance_read_failed">无法读取外观设置，暂时使用浅色。可重试或重置外观。</string>
     <string name="appearance_write_failed">无法保存外观设置。当前选择已生效，请重试以便重启后保留。</string>
     <string name="interface_style">界面主题</string>
+    <string name="interface_style_hint">点击更换主题</string>
     <string name="appearance_reset">重置外观为深色</string>
     <string name="discovery_protected">需要频道密码</string>
     <string name="microphone_gate_visual_hint">在实时声条上拖动门限。门限仅在音量门控模式生效；安静监听时仍使用麦克风。</string>
@@ -968,13 +969,13 @@
     <string name="diagnostics_counters_summary">底层连接计数（12 项技术指标）</string>
     <string name="guide_search_placeholder">搜索功能指南，如试麦、蓝牙、浮窗、掉线…</string>
     <string name="guide_search_empty">没有匹配的功能指南</string>
-    <string name="star_prompt_title">TS3 Mobile 帮上忙了吗？</string>
+    <string name="star_prompt_title">TeamTalk 帮上忙了吗？</string>
     <string name="star_prompt_body">本应用完全开源、无广告、无统计追踪。如果它帮你稳定开黑，欢迎去 GitHub 点个 Star，让更多 TeamSpeak 玩家发现这个项目。</string>
     <string name="star_prompt_action_star">去 GitHub 点 Star</string>
     <string name="star_prompt_action_later">稍后再说</string>
     <string name="star_prompt_action_never">不再提示</string>
-    <string name="community_notice_title">欢迎使用 PrivateTalk</string>
-    <string name="community_notice_body">输入 TeamSpeak 3 服务器地址和昵称，然后连接并加入频道。选择按住说话模式，即可按键发言。打开聊天即可发送消息。此个人版本基于 TS3 Mobile 1.5.0，更新需要使用个人签名密钥。</string>
+    <string name="community_notice_title">欢迎使用 TeamTalk</string>
+    <string name="community_notice_body">输入 TeamSpeak 3 服务器地址和昵称，然后连接并加入频道。选择按住说话模式，即可按键发言。打开聊天即可发送消息。此个人版本基于 TS3 Mobile 1.5.0，请从 TeamTalk 仓库安装更新。</string>
     <string name="community_notice_action_issues">去 GitHub 提问题 / 建议</string>
     <string name="community_notice_action_contribute">查看代码 / 提交 PR</string>
     <string name="community_notice_action_dismiss">我知道了</string>

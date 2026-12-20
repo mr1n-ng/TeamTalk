@@ -17,7 +17,7 @@ data class ServerBookmark(
     val name: String,
     val host: String,
     val port: Int = 9987,
-    val nickname: String = "TS3 Mobile",
+    val nickname: String = "TeamTalk",
     val defaultChannelId: Int? = null,
     val rememberPasswords: Boolean = false,
     val password: String = "",

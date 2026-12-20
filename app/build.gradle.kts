@@ -17,8 +17,8 @@ android {
         applicationId = "local.mr1n.privatetalk"
         minSdk = 26
         targetSdk = 35
-        versionCode = 21
-        versionName = "1.5.0-themes"
+        versionCode = 22
+        versionName = "1.5.0-teamtalk"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

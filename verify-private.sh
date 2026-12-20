@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Run from PrivateTalk after signing the APK.
+# Run from the project directory after signing the APK.
 set -euo pipefail
-apk=${1:-../PrivateTalk-Themes.apk}
+apk=${1:-../TeamTalk.apk}
 tools="${ANDROID_HOME:-$HOME/Android/Sdk}/build-tools/35.0.0"
 "$tools/apksigner" verify --verbose --print-certs "$apk"
 "$tools/zipalign" -P 16 -c 4 "$apk"
 info=$("$tools/aapt" dump badging "$apk")
 grep -F "package: name='local.mr1n.privatetalk'" <<< "$info"
-grep -F "application-label:'PrivateTalk'" <<< "$info"
+grep -F "application-label:'TeamTalk'" <<< "$info"
 grep -F "sdkVersion:'26'" <<< "$info"
 grep -F "name='android.permission.RECORD_AUDIO'" <<< "$info"
 grep -F "name='android.permission.INTERNET'" <<< "$info"

@@ -31,7 +31,7 @@ android {
         }
     }
 
-    // PrivateTalk uses the matching TS3 Mobile 1.5.0 JNI binaries.
+    // TeamTalk uses the matching TS3 Mobile 1.5.0 JNI binaries.
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

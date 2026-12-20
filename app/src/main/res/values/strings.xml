@@ -114,7 +114,7 @@
     <string name="playback_failed">Audio playback stopped. Try changing the audio output or reconnecting.</string>
     <string name="action_more">More options</string>
     <string name="connection_memory_failed">Could not save or restore connection details securely. Re-enter them if needed; connection is still available.</string>
-    <string name="app_name" translatable="false">PrivateTalk</string>
+    <string name="app_name" translatable="false">TeamTalk</string>
 
     <!-- Foreground service notification -->
     <string name="notification_channel_name">TeamSpeak connection</string>
@@ -716,6 +716,7 @@
     <string name="appearance_read_failed">Could not read appearance. Light is in use. Retry or reset appearance.</string>
     <string name="appearance_write_failed">Could not save appearance. Your choice applies for now; retry to keep it after restart.</string>
     <string name="interface_style">Interface theme</string>
+    <string name="interface_style_hint">Tap to change theme</string>
     <string name="appearance_reset">Reset appearance to Dark</string>
     <string name="discovery_protected">Password required</string>
     <string name="microphone_gate_visual_hint">Drag the threshold marker on the live level bar. This threshold applies in Gate mode; quiet listening still uses the microphone.</string>
@@ -983,13 +984,13 @@
     <string name="diagnostics_counters_summary">Connection counters (12 metrics)</string>
     <string name="guide_search_placeholder">Search guides (mic, Bluetooth, floating PTT…)</string>
     <string name="guide_search_empty">No matching guide topics</string>
-    <string name="star_prompt_title">Enjoying TS3 Mobile?</string>
+    <string name="star_prompt_title">Enjoying TeamTalk?</string>
     <string name="star_prompt_body">TS3 Mobile is completely open-source with no ads or tracking. If it helps you stay connected reliably, a GitHub Star helps more TeamSpeak users discover the project.</string>
     <string name="star_prompt_action_star">Star on GitHub</string>
     <string name="star_prompt_action_later">Maybe later</string>
     <string name="star_prompt_action_never">Don’t ask again</string>
-    <string name="community_notice_title">Welcome to PrivateTalk</string>
-    <string name="community_notice_body">Enter your TeamSpeak 3 server address and nickname, then tap Connect. Join a channel, select Hold and press Push to talk while speaking. Open Chat to send a message.\n\nThis personal build is based on TS3 Mobile 1.5.0. Updates require your own signing key.</string>
+    <string name="community_notice_title">Welcome to TeamTalk</string>
+    <string name="community_notice_body">Enter your TeamSpeak 3 server address and nickname, then tap Connect. Join a channel, select Hold and press Push to talk while speaking. Open Chat to send a message.\n\nThis personal build is based on TS3 Mobile 1.5.0. Install updates from your TeamTalk repository.</string>
     <string name="community_notice_action_issues">Report an issue on GitHub</string>
     <string name="community_notice_action_contribute">View source &amp; submit a PR</string>
     <string name="community_notice_action_dismiss">Got it</string>
