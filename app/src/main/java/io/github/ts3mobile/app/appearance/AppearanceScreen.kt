@@ -26,6 +26,8 @@ import io.github.ts3mobile.app.ui.SettingsChoiceCard
 import io.github.ts3mobile.app.ui.SettingsPage
 import io.github.ts3mobile.app.ui.SettingsSection
 import io.github.ts3mobile.app.ui.UiIcon
+import io.github.ts3mobile.app.ui.theme.LocalStyle
+import io.github.ts3mobile.app.ui.theme.StylePicker
 import io.github.ts3mobile.app.ui.theme.tailSyncColors
 
 @Composable
@@ -38,6 +40,7 @@ internal fun AppearanceScreen(
 ) {
     val failed = state.status == ThemePreferenceStatus.READ_FAILED || state.status == ThemePreferenceStatus.WRITE_FAILED
     SettingsPage(R.string.appearance_title, onBack = onClose) {
+        StylePicker(!state.busy && !failed, onSelect)
         SettingsSection(stringResource(R.string.appearance_mode_title), UiIcon.Sliders) {
             Column(
                 Modifier.fillMaxWidth().selectableGroup(),
@@ -74,8 +77,8 @@ internal fun ThemeSwatch(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         Row {
-            if (mode != ThemeMode.DARK) PalettePreview(tailSyncColors(false), Modifier.weight(1f))
-            if (mode != ThemeMode.LIGHT) PalettePreview(tailSyncColors(true), Modifier.weight(1f))
+            if (mode != ThemeMode.DARK) PalettePreview(tailSyncColors(false, LocalStyle.current), Modifier.weight(1f))
+            if (mode != ThemeMode.LIGHT) PalettePreview(tailSyncColors(true, LocalStyle.current), Modifier.weight(1f))
         }
     }
 }

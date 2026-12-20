@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.ts3mobile.app.ConnectionFormState
 import io.github.ts3mobile.app.R
+import io.github.ts3mobile.app.ui.theme.controlLabel
 
 @Composable
 internal fun ConnectionFields(
@@ -222,7 +223,7 @@ private fun ConnectionInput(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                    Text(label, color = labelColor, style = MaterialTheme.typography.bodySmall)
+                    Text(controlLabel(label), color = labelColor, style = MaterialTheme.typography.labelMedium)
                     Spacer(Modifier.height(2.dp))
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
                         if (hint != null && value.isEmpty() && !focused) {

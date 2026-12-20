@@ -59,7 +59,7 @@
     <string name="background_session_options">Voice in the background</string>
     <string name="background_tools">Troubleshooting tools</string>
     <string name="invite_share_title">Share invite</string>
-    <string name="updates_title">Check for updates</string>
+    <string name="updates_title">View upstream project</string>
     <string name="updates_current">Installed: %1$s (%2$d)</string>
     <string name="updates_include_prereleases">Include prereleases</string>
     <string name="updates_channel_title">Update channel</string>
@@ -114,7 +114,7 @@
     <string name="playback_failed">Audio playback stopped. Try changing the audio output or reconnecting.</string>
     <string name="action_more">More options</string>
     <string name="connection_memory_failed">Could not save or restore connection details securely. Re-enter them if needed; connection is still available.</string>
-    <string name="app_name" translatable="false">TS3 Mobile</string>
+    <string name="app_name" translatable="false">PrivateTalk</string>
 
     <!-- Foreground service notification -->
     <string name="notification_channel_name">TeamSpeak connection</string>
@@ -715,7 +715,8 @@
     <string name="appearance_saved">Appearance saved on this device.</string>
     <string name="appearance_read_failed">Could not read appearance. Light is in use. Retry or reset appearance.</string>
     <string name="appearance_write_failed">Could not save appearance. Your choice applies for now; retry to keep it after restart.</string>
-    <string name="appearance_reset">Reset appearance to Light</string>
+    <string name="interface_style">Interface theme</string>
+    <string name="appearance_reset">Reset appearance to Dark</string>
     <string name="discovery_protected">Password required</string>
     <string name="microphone_gate_visual_hint">Drag the threshold marker on the live level bar. This threshold applies in Gate mode; quiet listening still uses the microphone.</string>
     <string name="microphone_processing_title">Sound processing</string>
@@ -987,8 +988,8 @@
     <string name="star_prompt_action_star">Star on GitHub</string>
     <string name="star_prompt_action_later">Maybe later</string>
     <string name="star_prompt_action_never">Don’t ask again</string>
-    <string name="community_notice_title">Thanks for using TS3 Mobile 1.5.0</string>
-    <string name="community_notice_body">After 1.5.0, we are slowing down our regular update cadence to focus on stability. If you run into bugs, have suggestions, or would like to contribute code, please open an Issue or Pull Request on GitHub to help us keep improving TS3 Mobile.</string>
+    <string name="community_notice_title">Welcome to PrivateTalk</string>
+    <string name="community_notice_body">Enter your TeamSpeak 3 server address and nickname, then tap Connect. Join a channel, select Hold and press Push to talk while speaking. Open Chat to send a message.\n\nThis personal build is based on TS3 Mobile 1.5.0. Updates require your own signing key.</string>
     <string name="community_notice_action_issues">Report an issue on GitHub</string>
     <string name="community_notice_action_contribute">View source &amp; submit a PR</string>
     <string name="community_notice_action_dismiss">Got it</string>

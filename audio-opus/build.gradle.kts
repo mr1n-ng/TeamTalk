@@ -5,7 +5,6 @@ plugins {
 }
 
 val apmExperimentRoot = providers.gradleProperty("apmExperimentRoot").orNull
-val opusSourceArchive = providers.gradleProperty("opusSourceArchive").orNull
 val bluetoothStandardOutputExperiment = providers.gradleProperty("bluetoothStandardOutputExperiment").orNull?.toBooleanStrict() ?: true
 val dynamicSpeechPlayoutExperiment = providers.gradleProperty("dynamicSpeechPlayoutExperiment").orNull?.toBooleanStrict() ?: false
 val bluetoothMediaRecognitionExperiment = providers.gradleProperty("bluetoothMediaRecognitionExperiment").orNull?.toBooleanStrict() ?: false
@@ -13,7 +12,7 @@ val bluetoothMediaRecognitionExperiment = providers.gradleProperty("bluetoothMed
 android {
     namespace = "io.github.ts3mobile.audio.opus"
     compileSdk = 35
-    ndkVersion = "27.0.12077973"
+    buildToolsVersion = "35.0.0"
 
     defaultConfig {
         minSdk = 26
@@ -22,14 +21,6 @@ android {
         resValue("bool", "dynamic_speech_playout_experiment", "false")
         resValue("bool", "bluetooth_media_recognition_experiment", "false")
 
-        externalNativeBuild {
-            cmake {
-                cppFlags += "-std=c++17"
-                arguments += "-DANDROID_STL=c++_shared"
-                arguments += "-DTS3_APM_ROOT=${apmExperimentRoot.orEmpty()}"
-                arguments += "-DTS3_OPUS_ARCHIVE=${opusSourceArchive.orEmpty()}"
-            }
-        }
         if (apmExperimentRoot != null) testInstrumentationRunnerArguments["apmExperiment"] = "true"
     }
 
@@ -40,12 +31,7 @@ android {
         }
     }
 
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
-    }
+    // PrivateTalk uses the matching TS3 Mobile 1.5.0 JNI binaries.
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

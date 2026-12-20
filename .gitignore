@@ -14,3 +14,9 @@ captures/
 *.keystore
 *.log
 .DS_Store
+
+# Personal Android signing material
+*.p12
+*.pem
+*.idsig
+PrivateTalk-signing/

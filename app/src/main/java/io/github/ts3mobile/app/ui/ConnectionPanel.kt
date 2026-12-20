@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -60,6 +59,8 @@ import io.github.ts3mobile.app.bookmarks.BookmarkState
 import io.github.ts3mobile.app.bookmarks.ServerBookmark
 import io.github.ts3mobile.app.history.ServerHistoryEntry
 import io.github.ts3mobile.app.service.allowsOfflineActions
+import io.github.ts3mobile.app.ui.theme.controlLabel
+import io.github.ts3mobile.app.ui.theme.controlShape
 import io.github.ts3mobile.protocol.ConnectionPhase
 import kotlinx.coroutines.launch
 
@@ -221,7 +222,7 @@ private fun ConnectionAction(
         onClick = if (idle) onConnect else onDisconnect,
         modifier = modifier.fillMaxWidth().heightIn(min = 54.dp).testTag("connection_action"),
         enabled = phase != ConnectionPhase.DISCONNECTING,
-        shape = RoundedCornerShape(15.dp),
+        shape = controlShape(),
         colors =
             ButtonDefaults.buttonColors(
                 containerColor = background,
@@ -235,7 +236,7 @@ private fun ConnectionAction(
         }
         Spacer(Modifier.width(9.dp))
         Text(
-            action,
+            if (name == null) controlLabel(action) else action,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             maxLines = if (phase == ConnectionPhase.DISCONNECTED && name != null) 1 else Int.MAX_VALUE,

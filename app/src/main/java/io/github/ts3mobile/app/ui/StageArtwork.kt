@@ -39,7 +39,7 @@ internal fun StageArtwork(
     val photo = style.photo.takeIf { background == StageBackground.CUSTOM }
     Crossfade(
         background to photo,
-        modifier.background(Color(0xFF211E1B)),
+        modifier.background(sessionStageBackground()),
         animationSpec = tween(if (style.reduceMotion || preview) 0 else 160),
         label = "stage",
     ) { (option, bitmap) ->
@@ -55,7 +55,7 @@ internal fun StageArtwork(
             } else if (bitmap != null) {
                 Image(remember(bitmap) { bitmap.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             }
-            if (!preview) {
+            if (!preview && option != StageBackground.SOLID) {
                 if (connectionHeader && option.image != null) {
                     ConnectionArtworkShade()
                 } else {

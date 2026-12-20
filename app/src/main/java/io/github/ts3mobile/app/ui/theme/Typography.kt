@@ -52,3 +52,19 @@ internal val TailSyncTypography =
                 letterSpacing = 0.8.sp,
             ),
     )
+
+internal fun InterfaceStyle.typography() =
+    with(TailSyncTypography) {
+        val body = if (face == Face.MONO || face == Face.SERIF) font else FontFamily.SansSerif
+        copy(
+            headlineSmall = headlineSmall.copy(fontFamily = font),
+            titleLarge = titleLarge.copy(fontFamily = font),
+            titleMedium = titleMedium.copy(fontFamily = font),
+            titleSmall = titleSmall.copy(fontFamily = font),
+            labelLarge = labelLarge.copy(fontFamily = font, fontSize = 14.sp),
+            labelMedium = labelMedium.copy(fontFamily = font, fontSize = 12.sp),
+            bodyLarge = bodyLarge.copy(fontFamily = body),
+            bodyMedium = bodyMedium.copy(fontFamily = body),
+            bodySmall = bodySmall.copy(fontFamily = body),
+        )
+    }

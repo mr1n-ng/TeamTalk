@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 internal class ThemePreferenceController(
     private val scope: CoroutineScope,
     private val store: ThemePreferenceStore,
-    initialMode: ThemeMode = ThemeMode.LIGHT,
+    initialMode: ThemeMode = ThemeMode.DARK,
     private val onModeConfirmed: (ThemeMode) -> Unit = {},
 ) : AutoCloseable {
     private val lock = Any()
@@ -47,7 +47,7 @@ internal class ThemePreferenceController(
 
     fun reset() {
         synchronized(lock) {
-            if (!closed && !mutable.value.busy) write(ThemeMode.LIGHT, reset = true)
+            if (!closed && !mutable.value.busy) write(ThemeMode.DARK, reset = true)
         }
     }
 

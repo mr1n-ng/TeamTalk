@@ -362,7 +362,7 @@ class MainActivity : ComponentActivity() {
                         onOpenRepository = { openProjectRepository(this@MainActivity) },
                         onOpenIssues = { openProjectIssues(this@MainActivity) },
                         onCheckUpdates = {
-                            startActivity(Intent(this@MainActivity, io.github.ts3mobile.app.updates.UpdatesActivity::class.java))
+                            openProjectRepository(this@MainActivity)
                         },
                         featureHelpAvailable =
                             serviceBinder != null && invitePreview == null && chatNotification == null && !showCommunityNotice,

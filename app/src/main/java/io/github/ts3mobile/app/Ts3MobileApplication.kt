@@ -23,6 +23,7 @@ import io.github.ts3mobile.app.settings.participantAudioPreferences
 import io.github.ts3mobile.app.settings.playbackPreferences
 import io.github.ts3mobile.app.settings.readCurrentAppLanguage
 import io.github.ts3mobile.app.settings.soundCuePreferences
+import io.github.ts3mobile.app.ui.theme.StyleStore
 import io.github.ts3mobile.app.updates.UpdateInstallerRuntime
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -35,6 +36,7 @@ import java.io.File
 
 /** Explicit process container shared by all Android components, including replacement instances. */
 class Ts3MobileApplication : Application() {
+    internal val designs by lazy { StyleStore(this) }
     internal val updateInstaller by lazy { UpdateInstallerRuntime(this) }
 
     override fun onCreate() {

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +29,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.ts3mobile.app.R
+import io.github.ts3mobile.app.ui.theme.LocalStyle
+import io.github.ts3mobile.app.ui.theme.StyleBand
+import io.github.ts3mobile.app.ui.theme.controlLabel
 import io.github.ts3mobile.protocol.ConnectionPhase
 
 internal const val CONNECTION_STAGE_HEADER_TAG = "connection_stage_header"
@@ -61,14 +63,14 @@ internal fun ConnectionStageHeader(
             ) {
                 Column(Modifier.padding(bottom = 12.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        AppIcon(UiIcon.Audio, null, Modifier.size(24.dp), StageAccent)
+                        AppIcon(UiIcon.Audio, null, Modifier.size(24.dp), LocalStyle.current.accent)
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            stringResource(R.string.app_name),
+                            controlLabel(stringResource(R.string.app_name)),
                             Modifier.weight(1f),
-                            color = StageInk,
+                            color = LocalStyle.current.accent,
                             style = MaterialTheme.typography.titleLarge,
-                            fontSize = if (stacked) 19.sp else 21.sp,
+                            fontSize = if (stacked) 23.sp else 25.sp,
                             fontWeight = FontWeight.Bold,
                         )
                         if (!stacked) StatusIndicator(phase, onDarkStage = true)
@@ -76,13 +78,14 @@ internal fun ConnectionStageHeader(
                     }
                     if (stacked) StatusIndicator(phase, onDarkStage = true)
                 }
+                Box(Modifier.fillMaxWidth().padding(end = 12.dp, bottom = 8.dp)) { StyleBand() }
                 val title: @Composable () -> Unit = {
                     Text(
-                        stringResource(R.string.connect_title),
+                        controlLabel(stringResource(R.string.connect_title)),
                         style = MaterialTheme.typography.titleLarge,
-                        fontSize = if (stacked) 23.sp else 28.sp,
+                        fontSize = if (stacked) 20.sp else 21.sp,
                         fontWeight = FontWeight.Bold,
-                        color = StageInk,
+                        color = LocalStyle.current.accent,
                     )
                 }
                 if (stacked) {
@@ -96,10 +99,10 @@ internal fun ConnectionStageHeader(
                 }
             }
         }
-        // Continue the artwork behind the rounded shoulders of the paper sheet.
+        // Keep the form aligned with the header.
         Spacer(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(shoulder)
-                .background(MaterialTheme.colorScheme.background, RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)),
+                .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.large),
         )
     }
 }

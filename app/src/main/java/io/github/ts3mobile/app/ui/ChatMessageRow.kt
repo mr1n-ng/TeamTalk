@@ -34,6 +34,7 @@ import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.chat.ChatMessage
 import io.github.ts3mobile.app.chat.ChatMessageKind
 import io.github.ts3mobile.app.chat.ChatMessageType
+import io.github.ts3mobile.app.ui.theme.LocalStyle
 import io.github.ts3mobile.protocol.TextNotSentReason
 import io.github.ts3mobile.protocol.TextRejection
 import io.github.ts3mobile.protocol.TextSendOutcome
@@ -66,6 +67,7 @@ internal fun ChatMessageRow(
     val alignment = if (outgoing) Alignment.End else Alignment.Start
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
         val bubbleWidth = maxWidth * 0.82f
+        val radius = LocalStyle.current.radius.dp
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = if (outgoing) Arrangement.End else Arrangement.Start,
@@ -91,10 +93,10 @@ internal fun ChatMessageRow(
                     modifier = Modifier.testTag("chat_bubble_" + message.id).combinedClickable(onClick = {}, onLongClick = { menu = true }),
                     shape =
                         RoundedCornerShape(
-                            topStart = if (outgoing) 14.dp else 4.dp,
-                            topEnd = if (outgoing) 4.dp else 14.dp,
-                            bottomEnd = 14.dp,
-                            bottomStart = 14.dp,
+                            topStart = if (outgoing) radius else 0.dp,
+                            topEnd = if (outgoing) 0.dp else radius,
+                            bottomEnd = radius,
+                            bottomStart = radius,
                         ),
                     color = if (outgoing) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
                     contentColor = if (outgoing) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,

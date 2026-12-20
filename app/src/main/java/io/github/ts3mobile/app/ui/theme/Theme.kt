@@ -26,7 +26,10 @@ fun Ts3MobileTheme(
     content: @Composable () -> Unit,
 ) {
     val view = LocalView.current
-    val colors = tailSyncColors(darkTheme)
+    val app = LocalContext.current.applicationContext as? Ts3MobileApplication
+    val style = app?.designs?.current ?: InterfaceStyle.LCARS
+    val colors = tailSyncColors(darkTheme, style)
+    val radius = style.radius.dp
 
     if (!view.isInEditMode) {
         SideEffect {
@@ -37,19 +40,18 @@ fun Ts3MobileTheme(
         }
     }
 
-    val app = LocalContext.current.applicationContext as? Ts3MobileApplication
     val stage = app?.stageAppearance?.state?.collectAsStateWithLifecycle()?.value ?: StageAppearance()
-    CompositionLocalProvider(LocalStage provides stage) {
+    CompositionLocalProvider(LocalStage provides stage, LocalStyle provides style) {
         MaterialTheme(
             colorScheme = colors,
-            typography = TailSyncTypography,
+            typography = androidx.compose.runtime.remember(style) { style.typography() },
             shapes =
                 Shapes(
-                    extraSmall = RoundedCornerShape(4.dp),
-                    small = RoundedCornerShape(6.dp),
-                    medium = RoundedCornerShape(10.dp),
-                    large = RoundedCornerShape(12.dp),
-                    extraLarge = RoundedCornerShape(16.dp),
+                    extraSmall = RoundedCornerShape(radius),
+                    small = RoundedCornerShape(radius),
+                    medium = RoundedCornerShape(radius),
+                    large = RoundedCornerShape(radius),
+                    extraLarge = RoundedCornerShape(radius),
                 ),
             content = content,
         )

@@ -11,13 +11,14 @@ val performanceQa = providers.gradleProperty("performanceQa").orNull?.toBooleanS
 android {
     namespace = "io.github.ts3mobile.app"
     compileSdk = 35
+    buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "io.github.ts3mobile.app"
+        applicationId = "local.mr1n.privatetalk"
         minSdk = 26
         targetSdk = 35
-        versionCode = 20
-        versionName = "1.5.0"
+        versionCode = 21
+        versionName = "1.5.0-themes"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

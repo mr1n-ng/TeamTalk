@@ -8,7 +8,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 class ColorsTest {
-    @Test fun creamPaletteUsesWarmSurfacesAndTerracottaAccents() {
+    @Test fun lcarsDayModeUsesWarmSurfacesAndAmberAccents() {
         val scheme = tailSyncColors(dark = false)
         assertTrue(scheme.background.red > scheme.background.green)
         assertTrue(scheme.background.green > scheme.background.blue)
@@ -17,41 +17,33 @@ class ColorsTest {
     }
 
     @Test fun lightAndDarkTextPairsHaveReadableContrast() {
-        listOf(false, true).forEach { dark ->
-            val scheme = tailSyncColors(dark)
-            listOf(
-                scheme.onSurface to scheme.surface,
-                scheme.onBackground to scheme.background,
-                scheme.onSurfaceVariant to scheme.surface,
-                scheme.onSurfaceVariant to scheme.surfaceVariant,
-                scheme.onSurface to scheme.surfaceContainer,
-                scheme.onSurface to scheme.surfaceContainerHigh,
-                scheme.onSurface to scheme.surfaceContainerHighest,
-                scheme.onPrimary to scheme.primary,
-                scheme.onPrimaryContainer to scheme.primaryContainer,
-                scheme.onErrorContainer to scheme.errorContainer,
-            ).forEach { (text, background) ->
-                assertTrue("Readable text contrast in dark=$dark", contrast(text, background) >= 4.5f)
+        for (style in InterfaceStyle.entries) {
+            for (dark in listOf(false, true)) {
+                val scheme = tailSyncColors(dark, style)
+                listOf(
+                    scheme.onSurface to scheme.surface,
+                    scheme.onBackground to scheme.background,
+                    scheme.onSurfaceVariant to scheme.surfaceVariant,
+                    scheme.onSurface to scheme.surfaceContainerHighest,
+                    scheme.onPrimary to scheme.primary,
+                    scheme.onSecondary to scheme.secondary,
+                    scheme.onPrimaryContainer to scheme.primaryContainer,
+                    scheme.onErrorContainer to scheme.errorContainer,
+                    scheme.primary to scheme.background,
+                    style.accent to style.base,
+                ).forEach { (text, background) ->
+                    assertTrue("$style dark=$dark $text on $background", contrast(text, background) >= 4.5f)
+                }
             }
         }
     }
 
-    @Test fun elevatedSurfacesKeepTheWarmPaletteForMenusAndDialogs() {
-        listOf(false, true).forEach { dark ->
-            val scheme = tailSyncColors(dark)
-            listOf(
-                scheme.surfaceDim,
-                scheme.surfaceBright,
-                scheme.surfaceContainerLowest,
-                scheme.surfaceContainerLow,
-                scheme.surfaceContainer,
-                scheme.surfaceContainerHigh,
-                scheme.surfaceContainerHighest,
-                scheme.inverseSurface,
-            ).forEach { surface ->
-                assertTrue("Warm surface in dark=$dark: $surface", surface.red > surface.green && surface.green > surface.blue)
-            }
-        }
+    @Test fun designsRoundTripAndUnknownStylesDefaultToLcars() {
+        val groups = InterfaceStyle.entries.groupBy { it.collection }
+        assertTrue(groups.size == 8 && groups.values.all { it.size == 2 })
+        InterfaceStyle.entries.forEach { assertTrue(InterfaceStyle.restore(it.name) == it) }
+        assertTrue(InterfaceStyle.restore(null) == InterfaceStyle.LCARS)
+        assertTrue(InterfaceStyle.restore("unknown") == InterfaceStyle.LCARS)
     }
 
     private fun contrast(

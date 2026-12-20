@@ -25,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -36,21 +35,21 @@ import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.service.ParticipantAudioSettings
 import io.github.ts3mobile.app.service.TeamSpeakServiceState
 import io.github.ts3mobile.app.service.audioControlKey
+import io.github.ts3mobile.app.ui.theme.LocalStyle
+import io.github.ts3mobile.app.ui.theme.StyleBand
+import io.github.ts3mobile.app.ui.theme.controlLabel
 import io.github.ts3mobile.protocol.ConnectionPhase
 
-private val LightStageBackground = Color(0xFF231E19)
-private val DarkStageBackground = Color(0xFF14110E)
 internal val StageInk = Color(0xFFFAF6F0)
-internal val StageAccent = Color(0xFFEE8964)
+internal val StageAccent = Color(0xFFFFC16A)
 internal val StageDisconnectInk = Color(0xFFFFD6C6)
 internal val StageMutedRed = Color(0xFFF97066)
-internal val StageMenuBackground = Color(0xFF2C261F)
-internal val StageMenuBorder = Color(0xFF473E34)
+internal val StageMenuBackground = Color(0xFF191923)
+internal val StageMenuBorder = Color(0xFF545067)
 internal val UnifiedMenuShape = RoundedCornerShape(16.dp)
 
 @Composable
-internal fun sessionStageBackground(): Color =
-    if (MaterialTheme.colorScheme.background.luminance() < 0.5f) DarkStageBackground else LightStageBackground
+internal fun sessionStageBackground(): Color = LocalStyle.current.base
 
 @Composable
 internal fun SessionHeader(
@@ -110,7 +109,7 @@ internal fun SessionHeader(
                                     Modifier
                                         .size(8.dp)
                                         .background(
-                                            if (connected) StageAccent else MaterialTheme.colorScheme.tertiary,
+                                            if (connected) LocalStyle.current.accent else LocalStyle.current.detail,
                                             CircleShape,
                                         ),
                             )
@@ -119,7 +118,7 @@ internal fun SessionHeader(
                                 state.serverLabel.orEmpty(),
                                 style = titleStyle,
                                 fontWeight = FontWeight.Bold,
-                                color = StageInk,
+                                color = LocalStyle.current.accent,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -163,7 +162,7 @@ internal fun SessionHeader(
                             Spacer(Modifier.width(5.dp))
                         }
                         Text(
-                            stringResource(R.string.action_disconnect),
+                            controlLabel(stringResource(R.string.action_disconnect)),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -173,6 +172,7 @@ internal fun SessionHeader(
                     moreMenu()
                 }
             }
+            Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) { StyleBand(compact = compact) }
             if (!compact) {
                 SessionAudioActions(state, onPlaybackMutedChange, onAudioRouteSelected, onOpenSearch, onOpenPresence, onDarkStage = true)
             }

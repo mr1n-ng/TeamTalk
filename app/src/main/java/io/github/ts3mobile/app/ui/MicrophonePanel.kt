@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -57,12 +56,15 @@ import androidx.compose.ui.unit.dp
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.appearance.LocalStage
 import io.github.ts3mobile.app.service.MicrophoneMode
+import io.github.ts3mobile.app.ui.theme.LocalStyle
+import io.github.ts3mobile.app.ui.theme.controlLabel
+import io.github.ts3mobile.app.ui.theme.controlShape
 
 @Composable
-internal fun sendingColor() = if (MaterialTheme.colorScheme.background.luminance() < .5f) Color(0xFFFFBE9D) else Color(0xFF91361C)
+internal fun sendingColor() = if (MaterialTheme.colorScheme.background.luminance() < .5f) LocalStyle.current.detail else Color(0xFF91361C)
 
 @Composable
-internal fun capsuleColor() = if (MaterialTheme.colorScheme.background.luminance() < .5f) Color(0xFF342E28) else Color(0xFFF6F1E6)
+internal fun capsuleColor() = MaterialTheme.colorScheme.surfaceContainer
 
 @Composable
 internal fun MicrophoneControl(
@@ -95,7 +97,7 @@ internal fun MicrophoneControl(
             val stop = stringResource(R.string.chat_stop_microphone)
             val active = connected && canStop && isTransmitting && !talkPowerBlocked
             Surface(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(16.dp))
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(controlShape())
                     .then(
                         if (canStop) {
                             Modifier.clickable(role = Role.Button, onClickLabel = stop) {
@@ -131,7 +133,7 @@ internal fun MicrophoneControl(
     }
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(22.dp),
+        shape = MaterialTheme.shapes.large,
         color = capsuleColor(),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         shadowElevation = 6.dp,
@@ -282,7 +284,7 @@ internal fun PushToTalkButton(
                 scaleX = scale
                 scaleY = scale
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = controlShape(),
             color =
                 when {
                     !enabled -> MaterialTheme.colorScheme.surfaceVariant
@@ -309,7 +311,7 @@ internal fun PushToTalkButton(
                     AppIcon(if (mutedIcon) UiIcon.MicOff else UiIcon.Mic, null, Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(8.dp))
-                Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text(controlLabel(label), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
             }
         }
     }

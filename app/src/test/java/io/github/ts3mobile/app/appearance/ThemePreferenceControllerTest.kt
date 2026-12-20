@@ -12,9 +12,9 @@ import java.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ThemePreferenceControllerTest {
-    @Test fun onlyExplicitSystemSelectionFollowsSystemAndUnsetAlwaysStaysLight() {
+    @Test fun onlyExplicitSystemSelectionFollowsSystemAndUnsetDefaultsToDark() {
         for (system in listOf(false, true)) {
-            assertFalse(ThemePreferenceState().mode.isDark(system))
+            assertTrue(ThemePreferenceState().mode.isDark(system))
             assertFalse(ThemeMode.LIGHT.isDark(system))
             assertTrue(ThemeMode.DARK.isDark(system))
             assertEquals(system, ThemeMode.SYSTEM.isDark(system))
@@ -91,7 +91,7 @@ class ThemePreferenceControllerTest {
             controller.retry()
             runCurrent()
             assertEquals(listOf(true, true), store.writes.map { it.second })
-            assertEquals(ThemeMode.LIGHT, store.value)
+            assertEquals(ThemeMode.DARK, store.value)
             assertEquals(ThemePreferenceStatus.SAVED, controller.state.value.status)
         }
 

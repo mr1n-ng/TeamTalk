@@ -36,7 +36,7 @@ internal enum class AvatarStyle(val label: Int) {
 }
 
 internal data class StageAppearance(
-    val background: StageBackground = StageBackground.ORBIT,
+    val background: StageBackground = StageBackground.SOLID,
     val avatar: AvatarStyle = AvatarStyle.WARM,
     val reduceMotion: Boolean = false,
     val dim: Float = .4f,

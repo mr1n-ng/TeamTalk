@@ -40,6 +40,9 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.ts3mobile.app.R
+import io.github.ts3mobile.app.ui.theme.InterfaceStyle
+import io.github.ts3mobile.app.ui.theme.LocalStyle
+import io.github.ts3mobile.app.ui.theme.controlLabel
 
 internal enum class SessionTab { CHANNELS, PARTICIPANTS, CHAT }
 
@@ -62,7 +65,8 @@ internal fun NavigationTabs(
     ) {
         HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
-            val scrollable = LocalDensity.current.fontScale > 1.3f || maxWidth < 312.dp
+            val mono = LocalStyle.current.face == io.github.ts3mobile.app.ui.theme.Face.MONO
+            val scrollable = LocalDensity.current.fontScale > 1.2f || maxWidth < 324.dp || (mono && maxWidth < 380.dp)
             Row(
                 Modifier.fillMaxWidth()
                     .then(if (scrollable) Modifier.horizontalScroll(rememberScrollState()) else Modifier)
@@ -83,22 +87,42 @@ internal fun NavigationTabs(
                     LaunchedEffect(selected, scrollable, guidedTab) {
                         if ((guidedTab ?: selected) == tab) bringIntoView.bringIntoView()
                     }
+                    val style = LocalStyle.current
+                    val lcars = style == InterfaceStyle.LCARS
+                    val colors = MaterialTheme.colorScheme
+                    val caption = controlLabel(stringResource(label))
+                    val tabTitle = if (lcars) "0${index + 1}  $caption" else caption
                     val activeTint =
-                        androidx.compose.animation.animateColorAsState(
-                            if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            androidx.compose.animation.core.tween(
-                                if (io.github.ts3mobile.app.appearance.LocalStage.current.reduceMotion) 0 else 175,
-                            ),
-                            label = "selectedTab",
-                        ).value
+                        if (lcars) {
+                            style.base
+                        } else if (isSelected) {
+                            colors.onPrimary
+                        } else {
+                            colors.onSurface
+                        }
+                    val fill =
+                        when {
+                            lcars && isSelected -> style.light
+                            lcars && index == 0 -> Color(0xFFA5A9EE)
+                            lcars && index == 1 -> style.detail
+                            lcars -> style.accent
+                            isSelected -> colors.primary
+                            else -> colors.surfaceVariant
+                        }
                     val itemModifier =
                         (if (scrollable) Modifier.widthIn(min = 108.dp) else Modifier.weight(1f))
                             .bringIntoViewRequester(bringIntoView)
                             .then(guideModifier)
                     Surface(
                         modifier = itemModifier,
-                        shape = RoundedCornerShape(12.dp),
-                        color = if (scrollable && isSelected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent,
+                        shape =
+                            when {
+                                !lcars -> MaterialTheme.shapes.medium
+                                index == 0 -> RoundedCornerShape(topStart = 28.dp, bottomStart = 28.dp)
+                                index == 2 -> RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)
+                                else -> RoundedCornerShape(0.dp)
+                            },
+                        color = fill,
                         contentColor = activeTint,
                     ) {
                         val selectModifier =
@@ -118,7 +142,7 @@ internal fun NavigationTabs(
                             ) {
                                 AppIcon(icon, null, Modifier.size(18.dp), tint = activeTint)
                                 Text(
-                                    stringResource(label),
+                                    tabTitle,
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                     color = activeTint,
@@ -127,8 +151,8 @@ internal fun NavigationTabs(
                                 )
                                 if (tab == SessionTab.CHAT && unread > 0) {
                                     Badge(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                                        containerColor = colors.onSurface,
+                                        contentColor = colors.surface,
                                     ) { Text(if (unread > 99) "99+" else unread.toString()) }
                                 }
                             }
@@ -142,8 +166,8 @@ internal fun NavigationTabs(
                                     BadgedBox(
                                         badge = {
                                             Badge(
-                                                containerColor = MaterialTheme.colorScheme.primary,
-                                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                                                containerColor = colors.onSurface,
+                                                contentColor = colors.surface,
                                             ) { Text(if (unread > 99) "99+" else unread.toString()) }
                                         },
                                     ) {
@@ -155,7 +179,7 @@ internal fun NavigationTabs(
                                     AppIcon(icon, null, Modifier.size(20.dp), tint = activeTint)
                                 }
                                 Text(
-                                    stringResource(label),
+                                    tabTitle,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                     color = activeTint,

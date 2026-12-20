@@ -30,6 +30,7 @@ import io.github.ts3mobile.app.ui.FeatureNotice
 import io.github.ts3mobile.app.ui.SettingsChoiceCard
 import io.github.ts3mobile.app.ui.SettingsSection
 import io.github.ts3mobile.app.ui.UiIcon
+import io.github.ts3mobile.app.ui.theme.StylePicker
 
 @Composable
 internal fun InlineAppearanceSection(
@@ -43,6 +44,7 @@ internal fun InlineAppearanceSection(
     val interactive = enabled && !state.busy && state.status != ThemePreferenceStatus.READ_FAILED
     val failed = state.status == ThemePreferenceStatus.READ_FAILED || state.status == ThemePreferenceStatus.WRITE_FAILED
     SettingsSection(stringResource(title), UiIcon.Sliders) {
+        StylePicker(interactive, onSelect)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val stacked = LocalDensity.current.fontScale > 1.35f || maxWidth < 290.dp
             if (stacked) {

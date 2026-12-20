@@ -39,6 +39,8 @@ import io.github.ts3mobile.app.appearance.STAGE_RATIO
 import io.github.ts3mobile.app.appearance.StageBackground
 import io.github.ts3mobile.app.service.TeamSpeakServiceState
 import io.github.ts3mobile.app.service.isParticipantSpeaking
+import io.github.ts3mobile.app.ui.theme.LocalStyle
+import io.github.ts3mobile.app.ui.theme.StyleBand
 import io.github.ts3mobile.protocol.ConnectionPhase
 
 @Composable
@@ -161,6 +163,7 @@ private fun StagePreview(
             AppIcon(UiIcon.Headphones, null, tint = StageInk)
             AppIcon(UiIcon.More, null, Modifier.padding(start = 16.dp), tint = StageInk)
         }
+        StyleBand(compact = true)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (peers.isEmpty()) {
                 listOf("林", "E", "青").forEach { DefaultAvatar(it, it, Modifier.size(36.dp)) }
@@ -177,6 +180,6 @@ private fun StagePreview(
 @Composable
 internal fun StageSettingsEntry(onOpen: () -> Unit) {
     val stage = LocalStage.current
-    val summary = stringResource(stage.background.label) + " · " + stringResource(stage.avatar.label)
+    val summary = LocalStyle.current.title + " · " + stringResource(stage.background.label) + " · " + stringResource(stage.avatar.label)
     SettingsActionGroup(listOf(SettingsAction(R.string.stage_title, UiIcon.Image, detailText = summary, onClick = onOpen)))
 }

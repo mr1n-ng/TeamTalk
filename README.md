@@ -1,3 +1,11 @@
+# PrivateTalk
+
+Personal Android client for TeamSpeak 3 with voice, channel chat, direct messages and 16 selectable interface themes. Open **Settings → Appearance → Interface theme** to choose a design.
+
+See [PrivateTalk setup and build instructions](PRIVATE-TALK.md) for the theme catalog, Android requirements and signing details. The upstream documentation below describes TS3 Mobile. Its release links point to the upstream app.
+
+---
+
 # TS3 Mobile
 
 [![Android CI](https://github.com/monet4070/ts3-mobile/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/monet4070/ts3-mobile/actions/workflows/android.yml)
